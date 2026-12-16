@@ -22,8 +22,8 @@ Status: **scoping** (v0.2: studio iPad mode dropped). Nothing here is built or d
 | # | Question | Blocks | How to resolve |
 |---|---|---|---|
 | O1 | Where does Journey data live on Wix today? | J3 (migration) only | Discovery checklist in §8 (10 min) |
-| O2 | Roughly how many students / families? | Nothing yet; sizes J3 effort | Ben |
-| O3 | Skill list for the first track (names, order, levels) | J0 seed data | Ben drafts; Claude structures |
+| O2 | ~~How many students?~~ **~20** (resolved) | — | Manual re-entry is viable for J3 regardless of Wix source; free tiers are ample |
+| O3 | Skill list for the first track (names, order, levels) | J0 seed data | Ben drafts in `SKILL-LIST.md`; Claude structures |
 | O4 | Do parents/students ever write (check off practice)? | Post-J2 | Decide after families use J1 |
 
 ## 3. Who uses it
