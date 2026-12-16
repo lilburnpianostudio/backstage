@@ -3,7 +3,7 @@
 Student-facing dashboard for Thomas Music Studio: progress, goals, exercises,
 rewards, and a skill path to unlock. Replaces the Journey page on Wix.
 
-Status: **scoping**. Nothing here is built or deployed yet.
+Status: **scoping** (v0.2: studio iPad mode dropped). Nothing here is built or deployed yet.
 
 ---
 
@@ -13,7 +13,7 @@ Status: **scoping**. Nothing here is built or deployed yet.
 |---|---|---|
 | Platform | Installable web app (PWA), browser-first, iPad landscape primary | Works in any browser; same free GitHub Pages pattern as Backstage |
 | Backend | Supabase (Postgres + Auth + Row Level Security) | Real per-family privacy enforced in the database, not the UI |
-| Who uses it | **Both** families (home) and studio (lesson iPad) | See §3 for how the two modes differ |
+| Who uses it | Families on their own devices; teacher on own device | No studio iPads; see §3 |
 | Curriculum | One shared path; students sit at different levels | Modelled as **tracks → levels → skills** so new tracks later need no rebuild |
 | Teacher editing | Separate from what families see | Families never get edit controls |
 
@@ -26,29 +26,22 @@ Status: **scoping**. Nothing here is built or deployed yet.
 | O3 | Skill list for the first track (names, order, levels) | J0 seed data | Ben drafts; Claude structures |
 | O4 | Do parents/students ever write (check off practice)? | Post-J2 | Decide after families use J1 |
 
-## 3. The two modes
+## 3. Who uses it
 
-### Family mode (home iPad / phone / any browser)
+### Families (home iPad / phone / any browser)
 - Parent is the account holder (COPPA: no child accounts; see §7).
 - Sign in with **email + 6-digit code** (not a magic link — see Risk R1).
 - Sees only their own children. Multiple kids → student picker.
 - Read-only in v1.
 
-### Studio mode (lesson iPad)
-- The **teacher** account is signed in on the studio iPad.
-- Teacher picks a student → app enters **Lesson Lock**: only that student is
-  shown, picker and edit controls hidden, exit requires a teacher PIN.
-- Teacher edits (assign exercise, unlock skill, award reward) happen from the
-  teacher screen, not while a student is looking.
-
-> Lesson Lock is a **UI guard, not a security boundary**: the session itself
-> can read every student. Acceptable for a supervised studio iPad. If the iPad
-> is ever left with students unsupervised, use option B below instead.
-
-| Studio option | How | Tradeoff |
-|---|---|---|
-| **A. Teacher account + Lesson Lock** (recommended for v1) | One login, PIN to exit | Simplest; relies on supervision |
-| B. Separate `studio` role, read-only | Studio iPad can view all, edit none; teacher edits on own device | Safer; two devices in lessons |
+### Teacher (own phone / iPad / laptop)
+- Teacher account sees and edits every student.
+- **Student view**: open any student's dashboard exactly as the family sees
+  it (no edit controls) to walk through it together in a lesson or to check
+  what a parent will see.
+- No studio iPads, so no shared-device lock is needed. If shared studio
+  devices ever appear, add a read-only `studio` role rather than sharing the
+  teacher login.
 
 ## 4. Data model
 
@@ -76,7 +69,7 @@ Full draft SQL with RLS: [`schema.sql`](schema.sql).
 ## 5. Screens (iPad landscape first, scales down to phone)
 
 1. **Sign in** — email → 6-digit code.
-2. **Student picker** — family with >1 child, or teacher.
+2. **Student picker** — family with >1 child, or teacher (searchable list).
 3. **Dashboard**
    - Header: name, track, level, progress ring (skills mastered / total in level)
    - Goals (current, with target dates)
@@ -85,7 +78,7 @@ Full draft SQL with RLS: [`schema.sql`](schema.sql).
    - Rewards shelf
 4. **Teacher edit** (teacher only) — per student: assign exercise, set skill
    state, add goal, give reward, move level. Target: < 1 min after a lesson.
-5. **Lesson Lock** overlay + PIN exit.
+   Toggle to **Student view** = the family's dashboard, read-only.
 
 ## 6. Phases
 
@@ -93,7 +86,7 @@ Full draft SQL with RLS: [`schema.sql`](schema.sql).
 |---|---|---|
 | **J0** | Supabase project, `schema.sql` applied, seed track + 2 fake families | Test parent A cannot see family B's child (verified by query, not UI) |
 | **J1** | Read-only dashboard PWA | A real student's data renders in iPad Safari **and** from the home-screen icon |
-| **J2** | Teacher edit + Lesson Lock | Ben updates a student after a lesson in < 1 min |
+| **J2** | Teacher edit + Student view | Ben updates a student after a lesson in < 1 min |
 | **J3** | Migrate from Wix, cut over | Wix Journey page links to the new app; Wix copy frozen |
 | Later | Parent/student check-offs, streaks, notifications, second track | Only if J1–J3 get used |
 
@@ -105,9 +98,8 @@ Full draft SQL with RLS: [`schema.sql`](schema.sql).
 | R2 | Supabase Free pauses projects after ~1 week of low activity | Certain | Weekly lessons usually keep it alive; add a weekly keep-alive ping before summer, or Pro plan |
 | R3 | COPPA (US, under-13s) | Likely applies | Parent is account holder; store first name + progress only; no DOB, photos, school |
 | R4 | Two identity systems (Microsoft for Backstage, Supabase for Journey) | Certain | Accept for v1. Teacher has a Supabase teacher account. Revisit if it hurts |
-| R5 | Lesson Lock bypass on studio iPad | Certain (by design) | Supervision, or studio option B |
-| R6 | Wix data source unknown → J3 effort unknown | Certain | §8 discovery before J3 planning |
-| R7 | Running Wix + Journey in parallel indefinitely | Likely | Set a cutover date at J3 start |
+| R5 | Wix data source unknown → J3 effort unknown | Certain | §8 discovery before J3 planning |
+| R6 | Running Wix + Journey in parallel indefinitely | Likely | Set a cutover date at J3 start |
 
 ## 8. Wix discovery checklist (resolves O1)
 
