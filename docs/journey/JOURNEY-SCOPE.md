@@ -1,5 +1,20 @@
 # Journey — Scope (v0.1, draft)
 
+> **⚠️ ON HOLD (2026-12-16): this draft was written without the studio's existing
+> canon and conflicts with it.** Read these first (OneDrive `PKA-Business/`):
+> - `prds/tech-design-learning-ecosystem.md` — CANONICAL, signed off 2026-07-07
+>   (data plane = MS Lists + files; Wix/experience stores nothing canonical;
+>   no custom auth in MVP; parent MVP = curated delivery)
+> - `lessons/learning-path/catalog/` — `canonical-catalog.json`, `ID-SCHEME.md`
+>   (162 concepts, IDs like `F-07`, `P-23`), `PORTAL-SCHEMA.md`
+> - `lessons/learning-path/BUILDING-BLOCKS.html` — 8 strands; placement is per strand
+> - `website/journey/` — existing generator (build/update/add/publish.mjs),
+>   `THIN-LOADER.md` hosting plan, 4 live student pages
+>
+> The tracks → levels → single `current_level` model below is wrong for this
+> curriculum (placement is per strand). Do not apply `schema.sql` as-is.
+> Direction is pending Ben's choice between options A/B/C in chat.
+
 Student-facing dashboard for Thomas Music Studio: progress, goals, exercises,
 rewards, and a skill path to unlock. Replaces the Journey page on Wix.
 
@@ -23,7 +38,7 @@ Status: **scoping** (v0.2: studio iPad mode dropped). Nothing here is built or d
 |---|---|---|---|
 | O1 | Where does Journey data live on Wix today? | J3 (migration) only | Discovery checklist in §8 (10 min) |
 | O2 | ~~How many students?~~ **~20** (resolved) | — | Manual re-entry is viable for J3 regardless of Wix source; free tiers are ample |
-| O3 | Skill list for the first track (names, order, levels) | J0 seed data | Ben drafts in `SKILL-LIST.md`; Claude structures |
+| O3 | ~~Skill list~~ Already exists: `canonical-catalog.json` (resolved) | — | Import, don't retype |
 | O4 | Do parents/students ever write (check off practice)? | Post-J2 | Decide after families use J1 |
 
 ## 3. Who uses it
