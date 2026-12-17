@@ -1,8 +1,10 @@
 # Journey Option A — Lesson_Progress proposal (DRAFT for Ben)
 
 _2026-12-16 · Status: **proposal, nothing changed in Lists or the vault**._
-_Home: this belongs in the vault (`PKA-Business/prds/`) once approved; it is
-drafted here only because this session works in the `backstage` repo._
+_Copies: `PKA-Business/prds/journey-lesson-progress-proposal-DRAFT.md` (vault) and
+`backstage` repo `docs/journey/`. The vault copy is the one to edit; the strand map draft
+sits beside it in `prds/` until approved (it moves to `lessons/learning-path/catalog/`
+only then, so `validate.js` never sees an unapproved file)._
 
 Defers to, and does not override:
 `prds/tech-design-learning-ecosystem.md` (CANONICAL) ·
@@ -78,7 +80,7 @@ Deliberately **not** columns:
 
 Lives beside the catalog: `lessons/learning-path/catalog/strand-map.json`.
 Maps strand × level → concept IDs. Draft generated from BUILDING-BLOCKS v1
-in this folder: [`strand-map.DRAFT.json`](strand-map.DRAFT.json).
+in this folder: [`journey-strand-map-DRAFT.json`](journey-strand-map-DRAFT.json).
 
 **Needs Ben's editorial pass** (ID-SCHEME already says placement is "an
 editorial call, not a mechanical one"):
@@ -142,14 +144,41 @@ expected path at first (OPUS-21: "Lesson_Progress manually at first").
 | Step | Who | Done when |
 |---|---|---|
 | 1 | Larry | Live Lesson_Progress columns dumped; §3 reconciled |
-| 2 | **Ben** | Approves §3 columns + §6 contract; edits `strand-map.DRAFT.json` (§4 questions) |
+| 2 | **Ben** | Approves §3 columns + §6 contract; edits `journey-strand-map-DRAFT.json` (§4 questions) |
 | 3 | Ben (Lists UI) | Columns added; 3 real rows entered for one student (suggest Steven: uneven strands, the canon's own example) |
 | 4 | Larry | Validator additions (§7) green on those rows |
 | 5 | Larry | Exporter + `path` block; Steven's page rebuilt and reviewed locally |
 | 6 | Ben | Approves; publish via the existing `publish.mjs` / Wix path |
 | 7 | Ben | Backfill the other students' passed checkpoints from recaps (≈ 1 hr at 20 students) |
 
-## 10. Risks
+## 10. Automatic updates (later — Ben, 2026-12-17: "we need to figure out how to automatically update it")
+
+Two separate things get automated. Keep them separate: one is Ben's
+judgment, the other is plumbing.
+
+**A. Getting progress INTO the list** (judgment stays with Ben)
+
+| Option | How | Effort | Notes |
+|---|---|---|---|
+| A1. Recap → proposed rows | After a recap is approved, Larry reads it and drafts Lesson_Progress rows as a dry run; Ben ticks an `Approve:` card; rows written under the §6 contract | Low, fits the existing recap → award loop | **Recommended first.** No new UI; uses the approval pattern already in use for publishing |
+| A2. "Mark passed" in Backstage | Student picker → concept picker → one tap writes the row via Graph | Medium | Backstage already signs in with MSAL and calls Graph; needs a Lists write scope added to the Larry Tools app registration. Best for in-lesson capture on the phone |
+| A3. Lab practice → "Practicing" | Play Well Lab activity marks a concept as Practicing | High | Needs cross-device practice data (THIN-LOADER option 3 / Option C). Never auto-marks Passed: checkpoints are Ben-signed |
+
+**B. Getting the list ONTO the page** (pure plumbing, safe to fully automate)
+
+| Option | How | Notes |
+|---|---|---|
+| B1. Scheduled run | Nightly: exporter → `build.mjs --hosted` → `publish.mjs --apply` | Simplest. Pages are at most a day stale. Runs where Larry's Graph auth lives today |
+| B2. On change | Power Automate "when an item is created" on Lesson_Progress → triggers the same pipeline | Same-minute updates, but needs somewhere for the flow to call (a GitHub Action with an app-registration secret). [Likely] the GitHub/HTTP connectors are Premium — check licence before choosing |
+
+Guard rails that stay true under automation: `publish.mjs` still refuses
+first-time pages without Ben's approval entry; THE NOTE RULE still applies; the
+privacy gate still runs; the exporter is read-only against Lists.
+
+**Suggested path:** A1 + B1 together once §9 step 6 is done. Add A2 when the
+Lists app on the phone feels slow. A3/B2 only if real usage asks for them.
+
+## 11. Risks
 
 | Risk | Confidence | Mitigation |
 |---|---|---|
